@@ -5269,11 +5269,11 @@
     {
       "season": "2026-27",
       "date": "2026-12-04",
-      "updatedAt": "2026-12-04T05:31:49+00:00",
+      "updatedAt": "2026-12-04T14:05:10+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
-        "revision": 1389434839,
+        "revision": 1389537053,
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "note": "Record estratti dalle classifiche di regular season; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita."
@@ -5304,12 +5304,12 @@
           "losses": 7
         },
         "CLE": {
-          "wins": 9,
+          "wins": 10,
           "losses": 12
         },
         "CHI": {
           "wins": 8,
-          "losses": 12
+          "losses": 13
         },
         "IND": {
           "wins": 8,
@@ -5320,7 +5320,7 @@
           "losses": 18
         },
         "MIA": {
-          "wins": 13,
+          "wins": 14,
           "losses": 7
         },
         "ATL": {
@@ -5333,7 +5333,7 @@
         },
         "WAS": {
           "wins": 7,
-          "losses": 14
+          "losses": 15
         },
         "CHA": {
           "wins": 5,
@@ -5344,7 +5344,7 @@
           "losses": 6
         },
         "POR": {
-          "wins": 14,
+          "wins": 15,
           "losses": 7
         },
         "DEN": {
@@ -5357,7 +5357,7 @@
         },
         "UTA": {
           "wins": 5,
-          "losses": 17
+          "losses": 18
         },
         "LAL": {
           "wins": 17,
