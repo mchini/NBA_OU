@@ -38,6 +38,8 @@ def history_with(date, records):
 
 
 class FakeWikipedia:
+    team_pages = []
+
     """Clock, sleep and fetch driven by a timeline of (time the edit is live, records or exception)."""
     def __init__(self, start, timeline):
         self.now, self.timeline, self.calls, self.log = start, timeline, 0, []
@@ -53,7 +55,7 @@ class FakeWikipedia:
         current = [value for moment, value in self.timeline if moment <= self.now][-1]
         if isinstance(current, Exception):
             raise current
-        return copy.deepcopy(current), dict(SOURCE)
+        return copy.deepcopy(current), dict(SOURCE, teamPages=self.team_pages)
 
     def run(self, history, event="schedule"):
         return run(CONFIG, history, event, fetch=self.fetch, clock=self.clock, sleep=self.sleep, log=self.log.append)
@@ -144,20 +146,24 @@ class WaitTests(unittest.TestCase):
         timeline = [(utc(2026, 11, 1), YESTERDAY), (utc(2026, 11, 5, 6, 43), FULL_NIGHT)]
         history = history_with("2026-11-04", YESTERDAY)
         first = FakeWikipedia(utc(2026, 11, 4, 23, 53), timeline)
-        self.assertEqual(first.run(history), (False, None))  # nothing new by 06:23: no stale "update"
+        publish, current = first.run(history)  # nothing new by 06:23: only the check date moves
+        self.assertTrue(publish)
+        self.assertEqual((current["date"], current["records"], current["complete"]), ("2026-11-05", YESTERDAY, False))
+        history["snapshots"].append(current)
         second = FakeWikipedia(utc(2026, 11, 5, 6, 10), timeline)
         publish, current = second.run(history)
         self.assertTrue(publish)
         self.assertEqual((current["records"], current["updatedAt"]), (FULL_NIGHT, "2026-11-05T06:50:00+00:00"))
 
-    def test_night_without_games_gets_its_snapshot_in_the_afternoon_only_once(self):
+    def test_night_without_games_refreshes_the_date_only_once(self):
         timeline = [(utc(2026, 11, 1), YESTERDAY)]
         history = history_with("2026-11-25", YESTERDAY)
-        self.assertEqual(FakeWikipedia(utc(2026, 11, 26, 6), timeline).run(history), (False, None))
-        publish, current = FakeWikipedia(utc(2026, 11, 26, 15), timeline).run(history)
+        # 2026-12-12: the only trigger was in the morning and the site went stale.
+        publish, current = FakeWikipedia(utc(2026, 11, 26, 11, 28), timeline).run(history)
         self.assertTrue(publish)
         self.assertEqual((current["date"], current["records"]), ("2026-11-26", YESTERDAY))
         history["snapshots"].append(current)
+        self.assertEqual(FakeWikipedia(utc(2026, 11, 26, 12), timeline).run(history), (False, None))
         self.assertEqual(FakeWikipedia(utc(2026, 11, 26, 19), timeline).run(history), (False, None))
 
     def test_partial_update_online_keeps_waiting_for_the_rest_of_the_night(self):
@@ -170,6 +176,26 @@ class WaitTests(unittest.TestCase):
         self.assertEqual(current["records"], FULL_NIGHT)
         history["snapshots"][-1] = current
         self.assertEqual(plan(CONFIG, history, "schedule", utc(2026, 11, 7, 10))[0], "refresh")
+
+
+class TeamPagesTests(unittest.TestCase):
+    def test_team_pages_must_settle_after_nine(self):
+        # Balanced but partial at 07:00 Berlin; the rest of the night arrives at 08:50.
+        later = play(FULL_NIGHT, (WEST[4], EAST[4]))
+        wiki = FakeWikipedia(utc(2026, 12, 13, 6), [(utc(2026, 11, 1), FULL_NIGHT), (utc(2026, 12, 13, 7, 50), later)])
+        wiki.team_pages = [EAST[0]]
+        publish, current = wiki.run(history_with("2026-12-12", YESTERDAY))
+        self.assertTrue(publish and current["complete"])
+        self.assertEqual((current["records"], current["updatedAt"]), (later, "2026-12-13T08:20:00+00:00"))
+
+    def test_manual_run_with_team_pages_does_not_close_the_day(self):
+        wiki = FakeWikipedia(utc(2026, 12, 13, 6), [(utc(2026, 11, 1), FULL_NIGHT)])
+        wiki.team_pages = [EAST[0]]
+        history = history_with("2026-12-12", YESTERDAY)
+        publish, current = wiki.run(history, event="push")
+        self.assertTrue(publish)
+        history["snapshots"].append(current)
+        self.assertEqual(plan(CONFIG, history, "schedule", utc(2026, 12, 13, 7))[0], "wait")
 
 
 class SingleDownloadTests(unittest.TestCase):

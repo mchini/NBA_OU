@@ -9,7 +9,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from import_picks import extract_picks
-from update_records import MAX_UNBALANCED, parse_standings, validate_records, merge_history, snapshot, main
+from update_records import MAX_UNBALANCED, combine, parse_standings, parse_team_pages, validate_records, merge_history, snapshot, main
 
 CONFIG = json.loads((ROOT / "data/picks.json").read_text(encoding="utf-8"))
 
@@ -53,6 +53,27 @@ class PipelineTests(unittest.TestCase):
         records["PHI"]["wins"] += 1
         with self.assertRaisesRegex(ValueError, "non quadra"):
             validate_records(records, CONFIG, MAX_UNBALANCED)
+
+    def test_team_page_fills_a_result_missing_from_the_standings(self):
+        # 2026-12-11: Toronto's win was never added to the standings (354 wins, 355 losses).
+        standings = parse_standings(fixture(), CONFIG)
+        standings["MIL"]["losses"] += 1
+        pages = {"TOR": {"wins": 2, "losses": 1}, "PHI": {"wins": 0, "losses": 1}}  # PHI's page is behind
+        records, ahead = combine(standings, pages, CONFIG)
+        self.assertEqual(ahead, ["TOR"])
+        self.assertEqual((records["TOR"], records["PHI"]), ({"wins": 2, "losses": 1}, {"wins": 1, "losses": 1}))
+        validate_records(records, CONFIG)
+
+    def test_vandalised_team_page_falls_back_to_the_standings(self):
+        standings = parse_standings(fixture(), CONFIG)
+        self.assertEqual(combine(standings, {"TOR": {"wins": 70, "losses": 1}}, CONFIG), (standings, []))
+
+    def test_team_page_infobox_is_read_through_redirects(self):
+        page = "{{Infobox NBA season\n| wins = 15 <!-- x -->\n| losses=9\n}}"
+        name = next(t["name"] for t in CONFIG["teams"] if t["id"] == "ATL")
+        payload = {"query": {"redirects": [{"from": f"2026\u201327 {name} season", "to": "New title"}], "pages": [
+            {"title": "New title", "revisions": [{"slots": {"main": {"content": page}}}]}, {"title": "Other", "missing": True}]}}
+        self.assertEqual(parse_team_pages(payload, CONFIG), {"ATL": {"wins": 15, "losses": 9}})
 
     def run_main(self, folder, *arguments):
         with patch("sys.argv", ["update_records.py", "--data-dir", folder, *arguments]):

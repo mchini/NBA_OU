@@ -6,6 +6,10 @@ finds today's update still missing does not give up: it re-reads Wikipedia every
 10 minutes, for at most 5.5 hours, until both conferences show last night's games
 with balanced totals. Later runs on the same day only publish corrections.
 
+When the standings tables are behind, records come from the team pages. Editors
+update those one by one while late games are still on, so they count as complete
+only after 09:00 local time and once they have stopped changing for 30 minutes.
+
 This job never writes the data files. It hands the validated snapshot to the
 publish job, which commits it only after GitHub Pages has accepted the site, so
 the committed history always matches what is online.
@@ -23,6 +27,8 @@ from update_records import ROOT, fetch_standings, snapshot, unbalance
 CHECK_EVERY = timedelta(minutes=10)
 MAX_WAIT = timedelta(hours=5, minutes=30)  # GitHub stops any job after 6 hours
 WAIT_UNTIL_HOUR = 14  # local time; Wikipedia almost always has the night's games by then
+TEAM_PAGES_FROM_HOUR = 9  # local time; west coast games are over and recorded by then
+SETTLED_AFTER = timedelta(minutes=30)
 
 
 def utcnow():
@@ -51,6 +57,8 @@ def today_complete(config, history, today):
     latest, previous = split_history(config, history, today)
     if latest is None or latest["date"] != today:
         return False
+    if "complete" in latest:
+        return latest["complete"]
     return previous is None or night_complete(config, previous, latest["records"])
 
 
@@ -97,12 +105,16 @@ def describe(config, baseline, records):
 
 def wait_for_night(config, baseline, deadline, fetch, clock, sleep, log):
     """Return (records, source, fetched_at, complete) for the newest valid download."""
-    best, last_error = None, None
+    best, last_error, unchanged_since = None, None, None
     while True:
         try:
             records, source = fetch(config)
+            if best is None or records != best[0]:
+                unchanged_since = clock()
             best = (records, source, clock())
-            complete = night_complete(config, baseline, records)
+            settled = (best[2] - unchanged_since >= SETTLED_AFTER
+                       and best[2].astimezone(ZoneInfo(config["timezone"])).hour >= TEAM_PAGES_FROM_HOUR)
+            complete = night_complete(config, baseline, records) and (settled or not source.get("teamPages"))
             log(f"{local_time(config, best[2])} · {describe(config, baseline, records)}" + (" -> completo" if complete else ""))
             if complete:
                 return (*best, True)
@@ -127,14 +139,19 @@ def run(config, history, event, fetch=fetch_standings, clock=utcnow, sleep=time.
     if mode == "wait":
         log(f"Risultati della notte non ancora online: controllo Wikipedia ogni {CHECK_EVERY.seconds // 60} minuti fino alle {local_time(config, deadline)} (ora locale).")
         records, source, fetched_at, complete = wait_for_night(config, previous, deadline, fetch, clock, sleep, log)
+        # An incomplete snapshot leaves the day open: the next trigger waits again.
+        current = dict(snapshot(config, records, source, fetched_at), complete=complete)
         if complete:
-            return True, snapshot(config, records, source, fetched_at)
+            return True, current
         if latest is not None and records == latest["records"]:
-            # Leave the day open: the next trigger waits again instead of settling for old data.
-            log("Nessuna novita su Wikipedia entro la scadenza: il prossimo avvio riprova.")
-            return False, None
+            if has_today:
+                log("Nessuna novita su Wikipedia entro la scadenza: il prossimo avvio riprova.")
+                return False, None
+            # A night without games is normal: show that the records were checked today.
+            log("Nessuna novita su Wikipedia entro la scadenza: aggiorno soltanto la data del controllo.")
+            return True, current
         log("::warning::Risultati della notte ancora incompleti su Wikipedia alla scadenza: pubblico i dati piu recenti; un avvio successivo completera l'aggiornamento.")
-        return True, snapshot(config, records, source, fetched_at)
+        return True, current
     try:
         records, source = fetch(config)
     except Exception as error:
@@ -145,7 +162,9 @@ def run(config, history, event, fetch=fetch_standings, clock=utcnow, sleep=time.
             log(f"Dati di oggi gia online; download di controllo non riuscito ({error}). Riprovo al prossimo avvio.")
             return False, None
         raise
-    current = snapshot(config, records, source, clock())
+    # Only a wait can tell whether team pages are final; a single look trusts the standings tables.
+    current = dict(snapshot(config, records, source, clock()),
+                   complete=mode == "refresh" or (not source.get("teamPages") and night_complete(config, previous, records)))
     if mode == "always":
         return True, current
     if has_today and records == latest["records"]:

@@ -1,4 +1,7 @@
-"""Fetch NBA regular-season standings from the Wikimedia Action API, once per run.
+"""Fetch NBA regular-season records from the Wikimedia Action API.
+
+Two requests per download: the standings tables of the season page, and the
+infoboxes of the 30 team season pages, which editors often update days earlier.
 
 Only complete, internally consistent standings are published. No external packages.
 On any error the previous data is left intact and the command exits nonzero.
@@ -89,7 +92,7 @@ def validate_records(records, config, max_unbalanced=0):
         raise ValueError(f"La classifica non quadra: {wins} vittorie, {losses} sconfitte. Riprova piu tardi.")
 
 
-def parse_standings(html, config):
+def parse_standings(html, config, max_unbalanced=MAX_UNBALANCED):
     parser = StandingsTables()
     parser.feed(html)
     records = {}
@@ -116,7 +119,7 @@ def parse_standings(html, config):
             if code in records and records[code] != record:
                 raise ValueError(f"Record discordanti fra le tabelle per {code}")
             records[code] = record
-    validate_records(records, config, MAX_UNBALANCED)
+    validate_records(records, config, max_unbalanced)
     return records
 
 
@@ -125,11 +128,9 @@ def source_url(config):
     return "https://en.wikipedia.org/wiki/" + quote(title)
 
 
-def fetch_standings(config):
-    title = f"{config['startYear']}\u2013{str(config['startYear'] + 1)[-2:]} NBA season"
-    url = "https://en.wikipedia.org/w/api.php?" + urlencode({
-        "action": "parse", "page": title, "prop": "text|revid", "format": "json", "formatversion": "2", "maxlag": "5"
-    })
+def api_request(config, parameters):
+    """One polite request to the Wikimedia Action API, with limited retries."""
+    url = "https://en.wikipedia.org/w/api.php?" + urlencode({**parameters, "format": "json", "formatversion": "2", "maxlag": "5"})
     repo = os.environ.get("GITHUB_REPOSITORY")
     contact = f"https://github.com/{repo}" if repo else source_url(config)
     agent = f"NBA-OU-Friends/1.0 ({contact}; daily personal standings dashboard) Python-urllib"
@@ -144,16 +145,7 @@ def fetch_standings(config):
                     time.sleep(10 * (attempt + 1))
                     continue
                 raise ValueError("Wikimedia API: " + json.dumps(payload["error"], ensure_ascii=False))
-            parsed = payload["parse"]
-            if parsed.get("title", "").replace("_", " ") != title:
-                raise ValueError("La fonte ha restituito una stagione diversa")
-            records = parse_standings(parsed["text"], config)
-            return records, {
-                "name": "Wikipedia · autori della pagina NBA " + config["season"],
-                "url": source_url(config), "revision": parsed.get("revid"),
-                "license": "CC BY-SA 4.0", "licenseUrl": LICENSE,
-                "note": "Record estratti dalle classifiche di regular season; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita.",
-            }
+            return payload
         except HTTPError as error:
             # Respect Retry-After; never switch endpoints to bypass a rate limit.
             if error.code == 429 or (error.code == 503 and error.headers.get("Retry-After")):
@@ -178,6 +170,75 @@ def fetch_standings(config):
                 raise
             time.sleep(5 * (attempt + 1))
     raise RuntimeError("Nessuna risposta valida da Wikipedia")
+
+
+def season_years(config):
+    return f"{config['startYear']}\u2013{str(config['startYear'] + 1)[-2:]}"
+
+
+def parse_team_pages(payload, config):
+    """Read W/L from the infobox of each team's season page; skip pages that do not have them."""
+    query = payload.get("query", {})
+    resolved = {item["from"]: item["to"] for key in ("normalized", "redirects") for item in query.get(key, [])}
+    pages = {page["title"]: page for page in query.get("pages", [])}
+    records = {}
+    for team in config["teams"]:
+        title = f"{season_years(config)} {team['name']} season"
+        for _ in range(3):
+            title = resolved.get(title, title)
+        revisions = pages.get(title, {}).get("revisions")
+        text = revisions[0].get("slots", {}).get("main", {}).get("content", "") if revisions else ""
+        found = [re.search(r"\|\s*" + field + r"\s*=\s*(\d{1,2})\b", text) for field in ("wins", "losses")]
+        if all(found):
+            records[team["id"]] = {"wins": int(found[0][1]), "losses": int(found[1][1])}
+    return records
+
+
+def fetch_team_pages(config):
+    titles = "|".join(f"{season_years(config)} {team['name']} season" for team in config["teams"])
+    return parse_team_pages(api_request(config, {
+        "action": "query", "prop": "revisions", "titles": titles, "redirects": "1",
+        "rvprop": "content", "rvslots": "main", "rvsection": "0",
+    }), config)
+
+
+def combine(standings, team_pages, config):
+    """Return (records, teams read from their own page).
+
+    Records only grow during a season, so a team page is used when it adds games to
+    the standings without removing any. If the mix does not add up (for example a
+    vandalised page) the standings alone are used, provided they are valid.
+    """
+    ahead = [code for code, table in standings.items() if code in team_pages and team_pages[code] != table
+             and team_pages[code]["wins"] >= table["wins"] and team_pages[code]["losses"] >= table["losses"]]
+    records = {code: dict(team_pages[code] if code in ahead else table) for code, table in standings.items()}
+    try:
+        validate_records(records, config, MAX_UNBALANCED)
+        return records, ahead
+    except ValueError:
+        validate_records(standings, config, MAX_UNBALANCED)
+        return standings, []
+
+
+def fetch_standings(config):
+    title = f"{season_years(config)} NBA season"
+    parsed = api_request(config, {"action": "parse", "page": title, "prop": "text|revid"})["parse"]
+    if parsed.get("title", "").replace("_", " ") != title:
+        raise ValueError("La fonte ha restituito una stagione diversa")
+    # A half-edited table may be far off balance here: the totals are checked after combining.
+    standings = parse_standings(parsed["text"], config, max_unbalanced=len(config["teams"]) * config["games"])
+    try:
+        team_pages = fetch_team_pages(config)
+    except Exception as error:  # a useful second opinion, but the standings alone still work
+        print(f"Pagine delle squadre non disponibili, uso solo la classifica: {error}", flush=True)
+        team_pages = {}
+    records, ahead = combine(standings, team_pages, config)
+    return records, {
+        "name": "Wikipedia · autori della pagina NBA " + config["season"],
+        "url": source_url(config), "revision": parsed.get("revid"), "teamPages": ahead,
+        "license": "CC BY-SA 4.0", "licenseUrl": LICENSE,
+        "note": "Record estratti dalle classifiche di regular season e dalle pagine stagionali delle squadre; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita.",
+    }
 
 
 def snapshot(config, records, source, now=None):
