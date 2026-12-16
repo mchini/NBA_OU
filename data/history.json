@@ -6656,16 +6656,12 @@
     {
       "season": "2026-27",
       "date": "2026-12-16",
-      "updatedAt": "2026-12-16T07:02:44+00:00",
+      "updatedAt": "2026-12-16T12:52:09+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
-        "revision": 1391623346,
-        "teamPages": [
-          "CLE",
-          "POR",
-          "SAS"
-        ],
+        "revision": 1391861114,
+        "teamPages": [],
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "note": "Record estratti dalle classifiche di regular season e dalle pagine stagionali delle squadre; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita."
@@ -6695,10 +6691,6 @@
           "wins": 15,
           "losses": 10
         },
-        "CLE": {
-          "wins": 10,
-          "losses": 16
-        },
         "CHI": {
           "wins": 10,
           "losses": 15
@@ -6706,6 +6698,10 @@
         "IND": {
           "wins": 10,
           "losses": 15
+        },
+        "CLE": {
+          "wins": 10,
+          "losses": 16
         },
         "MIL": {
           "wins": 5,
@@ -6735,13 +6731,13 @@
           "wins": 20,
           "losses": 7
         },
+        "DEN": {
+          "wins": 14,
+          "losses": 10
+        },
         "POR": {
           "wins": 15,
           "losses": 11
-        },
-        "DEN": {
-          "wins": 13,
-          "losses": 10
         },
         "OKC": {
           "wins": 13,
@@ -6792,7 +6788,7 @@
           "losses": 19
         }
       },
-      "complete": false
+      "complete": true
     }
   ]
 }
