@@ -6793,7 +6793,7 @@
     {
       "season": "2026-27",
       "date": "2026-12-17",
-      "updatedAt": "2026-12-17T07:46:21+00:00",
+      "updatedAt": "2026-12-17T09:18:22+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
@@ -6927,7 +6927,7 @@
           "losses": 20
         }
       },
-      "complete": false
+      "complete": true
     }
   ]
 }
