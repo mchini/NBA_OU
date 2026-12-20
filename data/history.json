@@ -7245,21 +7245,13 @@
     {
       "season": "2026-27",
       "date": "2026-12-20",
-      "updatedAt": "2026-12-20T04:57:15+00:00",
+      "updatedAt": "2026-12-20T08:08:14+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
         "revision": 1392446714,
         "teamPages": [
-          "CHI",
-          "IND",
-          "ATL",
-          "ORL",
-          "CHA",
-          "POR",
-          "DEN",
-          "LAL",
-          "DAL"
+          "IND"
         ],
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -7387,7 +7379,7 @@
           "losses": 21
         }
       },
-      "complete": false
+      "complete": true
     }
   ]
 }
