@@ -7662,11 +7662,11 @@
     {
       "season": "2026-27",
       "date": "2026-12-23",
-      "updatedAt": "2026-12-23T07:11:54+00:00",
+      "updatedAt": "2026-12-23T13:00:00+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
-        "revision": 1392906466,
+        "revision": 1392965612,
         "teamPages": [],
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -7687,14 +7687,14 @@
         },
         "TOR": {
           "wins": 12,
-          "losses": 16
+          "losses": 17
         },
         "BKN": {
           "wins": 11,
           "losses": 18
         },
         "DET": {
-          "wins": 16,
+          "wins": 17,
           "losses": 12
         },
         "CLE": {
@@ -7725,13 +7725,13 @@
           "wins": 15,
           "losses": 13
         },
+        "WAS": {
+          "wins": 11,
+          "losses": 19
+        },
         "CHA": {
           "wins": 10,
           "losses": 18
-        },
-        "WAS": {
-          "wins": 10,
-          "losses": 19
         },
         "MIN": {
           "wins": 20,
@@ -7746,7 +7746,7 @@
           "losses": 12
         },
         "OKC": {
-          "wins": 15,
+          "wins": 16,
           "losses": 13
         },
         "UTA": {
@@ -7759,7 +7759,7 @@
         },
         "GSW": {
           "wins": 15,
-          "losses": 13
+          "losses": 14
         },
         "PHX": {
           "wins": 15,
@@ -7786,7 +7786,7 @@
           "losses": 11
         },
         "DAL": {
-          "wins": 16,
+          "wins": 17,
           "losses": 11
         },
         "NOP": {
