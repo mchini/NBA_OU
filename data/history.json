@@ -7799,15 +7799,12 @@
     {
       "season": "2026-27",
       "date": "2026-12-24",
-      "updatedAt": "2026-12-24T07:19:32+00:00",
+      "updatedAt": "2026-12-24T08:42:56+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
         "revision": 1392965612,
-        "teamPages": [
-          "IND",
-          "LAL"
-        ],
+        "teamPages": [],
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "note": "Record estratti dalle classifiche di regular season e dalle pagine stagionali delle squadre; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita."
@@ -7874,23 +7871,23 @@
           "losses": 20
         },
         "MIN": {
-          "wins": 20,
+          "wins": 21,
           "losses": 10
+        },
+        "DEN": {
+          "wins": 16,
+          "losses": 12
         },
         "POR": {
           "wins": 17,
-          "losses": 12
-        },
-        "DEN": {
-          "wins": 15,
-          "losses": 12
+          "losses": 13
         },
         "OKC": {
           "wins": 16,
-          "losses": 13
+          "losses": 14
         },
         "UTA": {
-          "wins": 7,
+          "wins": 8,
           "losses": 23
         },
         "LAL": {
@@ -7899,42 +7896,42 @@
         },
         "GSW": {
           "wins": 15,
-          "losses": 14
+          "losses": 15
         },
         "PHX": {
           "wins": 15,
-          "losses": 14
+          "losses": 15
         },
         "LAC": {
-          "wins": 5,
+          "wins": 6,
           "losses": 23
         },
         "SAC": {
           "wins": 4,
-          "losses": 24
+          "losses": 25
         },
         "SAS": {
-          "wins": 25,
+          "wins": 26,
           "losses": 6
         },
         "HOU": {
-          "wins": 21,
+          "wins": 22,
           "losses": 8
         },
         "MEM": {
-          "wins": 20,
+          "wins": 21,
           "losses": 11
         },
         "DAL": {
-          "wins": 17,
+          "wins": 18,
           "losses": 11
         },
         "NOP": {
           "wins": 8,
-          "losses": 23
+          "losses": 24
         }
       },
-      "complete": false
+      "complete": true
     }
   ]
 }
