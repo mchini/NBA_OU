@@ -7936,12 +7936,15 @@
     {
       "season": "2026-27",
       "date": "2026-12-25",
-      "updatedAt": "2026-12-25T07:14:07+00:00",
+      "updatedAt": "2026-12-25T21:32:23+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
         "revision": 1393139460,
-        "teamPages": [],
+        "teamPages": [
+          "NYK",
+          "SAS"
+        ],
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "note": "Record estratti dalle classifiche di regular season e dalle pagine stagionali delle squadre; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita."
@@ -7957,7 +7960,7 @@
         },
         "NYK": {
           "wins": 15,
-          "losses": 15
+          "losses": 16
         },
         "TOR": {
           "wins": 12,
@@ -8048,7 +8051,7 @@
           "losses": 25
         },
         "SAS": {
-          "wins": 26,
+          "wins": 27,
           "losses": 6
         },
         "HOU": {
