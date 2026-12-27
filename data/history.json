@@ -8213,17 +8213,12 @@
     {
       "season": "2026-27",
       "date": "2026-12-27",
-      "updatedAt": "2026-12-27T05:05:41+00:00",
+      "updatedAt": "2026-12-27T06:36:27+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
         "revision": 1393459946,
-        "teamPages": [
-          "ATL",
-          "CHA",
-          "WAS",
-          "POR"
-        ],
+        "teamPages": [],
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "note": "Record estratti dalle classifiche di regular season e dalle pagine stagionali delle squadre; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita."
@@ -8243,27 +8238,27 @@
         },
         "TOR": {
           "wins": 12,
-          "losses": 18
+          "losses": 19
         },
         "BKN": {
-          "wins": 11,
+          "wins": 12,
           "losses": 19
         },
         "DET": {
-          "wins": 17,
+          "wins": 18,
           "losses": 13
         },
         "CLE": {
           "wins": 14,
           "losses": 17
         },
-        "CHI": {
-          "wins": 13,
+        "IND": {
+          "wins": 14,
           "losses": 17
         },
-        "IND": {
+        "CHI": {
           "wins": 13,
-          "losses": 17
+          "losses": 18
         },
         "MIL": {
           "wins": 5,
@@ -8278,7 +8273,7 @@
           "losses": 12
         },
         "ORL": {
-          "wins": 15,
+          "wins": 16,
           "losses": 14
         },
         "CHA": {
@@ -8307,23 +8302,23 @@
         },
         "UTA": {
           "wins": 8,
-          "losses": 23
+          "losses": 24
         },
         "LAL": {
           "wins": 23,
           "losses": 8
         },
-        "PHX": {
-          "wins": 15,
-          "losses": 15
-        },
         "GSW": {
+          "wins": 15,
+          "losses": 16
+        },
+        "PHX": {
           "wins": 15,
           "losses": 16
         },
         "LAC": {
           "wins": 6,
-          "losses": 23
+          "losses": 24
         },
         "SAC": {
           "wins": 4,
@@ -8338,19 +8333,19 @@
           "losses": 8
         },
         "MEM": {
-          "wins": 21,
+          "wins": 22,
           "losses": 11
         },
         "DAL": {
-          "wins": 18,
+          "wins": 19,
           "losses": 11
         },
         "NOP": {
           "wins": 8,
-          "losses": 24
+          "losses": 25
         }
       },
-      "complete": false
+      "complete": true
     }
   ]
 }
