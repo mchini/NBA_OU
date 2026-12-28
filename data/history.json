@@ -8350,11 +8350,11 @@
     {
       "season": "2026-27",
       "date": "2026-12-28",
-      "updatedAt": "2026-12-28T07:07:51+00:00",
+      "updatedAt": "2026-12-28T10:11:00+00:00",
       "source": {
         "name": "Wikipedia · autori della pagina NBA 2026-27",
         "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
-        "revision": 1393512101,
+        "revision": 1393666905,
         "teamPages": [
           "PHI"
         ],
@@ -8484,7 +8484,7 @@
           "losses": 25
         }
       },
-      "complete": false
+      "complete": true
     }
   ]
 }
