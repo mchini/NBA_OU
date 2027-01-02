@@ -9054,6 +9054,143 @@
         }
       },
       "complete": true
+    },
+    {
+      "season": "2026-27",
+      "date": "2027-01-02",
+      "updatedAt": "2027-01-02T08:23:30+00:00",
+      "source": {
+        "name": "Wikipedia · autori della pagina NBA 2026-27",
+        "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
+        "revision": 1394478198,
+        "teamPages": [],
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Record estratti dalle classifiche di regular season e dalle pagine stagionali delle squadre; proiezioni elaborate da questo sito. La fonte e aggiornata dalla comunita."
+      },
+      "records": {
+        "BOS": {
+          "wins": 26,
+          "losses": 8
+        },
+        "PHI": {
+          "wins": 23,
+          "losses": 12
+        },
+        "NYK": {
+          "wins": 17,
+          "losses": 17
+        },
+        "TOR": {
+          "wins": 15,
+          "losses": 19
+        },
+        "BKN": {
+          "wins": 13,
+          "losses": 21
+        },
+        "DET": {
+          "wins": 21,
+          "losses": 13
+        },
+        "CLE": {
+          "wins": 16,
+          "losses": 18
+        },
+        "IND": {
+          "wins": 15,
+          "losses": 19
+        },
+        "CHI": {
+          "wins": 13,
+          "losses": 20
+        },
+        "MIL": {
+          "wins": 5,
+          "losses": 31
+        },
+        "ATL": {
+          "wins": 20,
+          "losses": 13
+        },
+        "MIA": {
+          "wins": 20,
+          "losses": 14
+        },
+        "ORL": {
+          "wins": 18,
+          "losses": 16
+        },
+        "CHA": {
+          "wins": 14,
+          "losses": 19
+        },
+        "WAS": {
+          "wins": 12,
+          "losses": 23
+        },
+        "MIN": {
+          "wins": 22,
+          "losses": 13
+        },
+        "DEN": {
+          "wins": 19,
+          "losses": 13
+        },
+        "OKC": {
+          "wins": 20,
+          "losses": 14
+        },
+        "POR": {
+          "wins": 18,
+          "losses": 15
+        },
+        "UTA": {
+          "wins": 9,
+          "losses": 26
+        },
+        "LAL": {
+          "wins": 26,
+          "losses": 8
+        },
+        "PHX": {
+          "wins": 18,
+          "losses": 16
+        },
+        "GSW": {
+          "wins": 17,
+          "losses": 17
+        },
+        "LAC": {
+          "wins": 6,
+          "losses": 28
+        },
+        "SAC": {
+          "wins": 4,
+          "losses": 28
+        },
+        "SAS": {
+          "wins": 31,
+          "losses": 6
+        },
+        "DAL": {
+          "wins": 21,
+          "losses": 11
+        },
+        "HOU": {
+          "wins": 22,
+          "losses": 12
+        },
+        "MEM": {
+          "wins": 22,
+          "losses": 13
+        },
+        "NOP": {
+          "wins": 8,
+          "losses": 28
+        }
+      },
+      "complete": true
     }
   ]
 }
